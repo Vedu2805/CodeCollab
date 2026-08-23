@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Collaborative Coding Platform (In Progress)
 
 A MERN-stack application where multiple users can create projects, chat, and write code together in real time.
@@ -26,3 +27,6 @@ A MERN-stack application where multiple users can create projects, chat, and wri
 
 ## Status
 Ongoing project, developed step by step.
+=======
+# CodeCollab
+>>>>>>> 3c8274d8805bd88ad49a6f9440d233bf9598a315
