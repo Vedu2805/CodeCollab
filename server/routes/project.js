@@ -221,16 +221,20 @@ router.post("/run-code", async (req, res) => {
       let compileCmd = "";
       let runCmd = "";
 
+      const isWindows = process.platform === "win32";
+      const exeExtension = isWindows ? ".exe" : "";
+      const runPrefix = isWindows ? "" : "./";
+
       if (language === "c") {
-        compileCmd = `gcc "${actualFileName}" -o program.exe`;
-        runCmd = `program.exe`;
+        compileCmd = `gcc "${actualFileName}" -o "program${exeExtension}"`;
+        runCmd = `${runPrefix}program${exeExtension}`;
       } else if (language === "cpp") {
-        compileCmd = `g++ "${actualFileName}" -o program.exe`;
-        runCmd = `program.exe`;
+        compileCmd = `g++ "${actualFileName}" -o "program${exeExtension}"`;
+        runCmd = `${runPrefix}program${exeExtension}`;
       } else if (language === "java") {
         compileCmd = `javac "${actualFileName}"`;
         const className = actualFileName.replace(/\.java$/, "");
-        runCmd = `java "${className}"`;
+        runCmd = `java -cp . "${className}"`;
       }
 
       // First compile the program
